@@ -1,16 +1,42 @@
-# React + Vite
+# Wedding Invitation Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An animated, mobile-friendly wedding invitation in Arabic, where guests can see the schedule, leave a message and share their photos and videos.
 
-Currently, two official plugins are available:
+**Live site:** https://sara-mohamed-wedding.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Animated hero section with floating particles
+- Countdown to the wedding day
+- Event schedule
+- Guestbook that saves messages to a Google Sheet
+- Photo and video uploads to Google Drive
+- Gallery of the shared media
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- **Frontend:** React 19, Vite, GSAP, Lucide icons
+- **Backend:** Vercel serverless functions with the Google Drive API, and Google Apps Script for the guestbook
+- **Hosting:** Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Technical decisions
+
+- **Direct uploads.** The server only creates a Google Drive upload session, and the browser sends the file straight to Drive. Large videos don't pass through the serverless function.
+- **Lighter effects on mobile.** The background blur was reduced after it caused a rendering bug on iOS Safari.
+
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+The upload and gallery endpoints run on Vercel and need these environment variables:
+
+```env
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+GOOGLE_REFRESH_TOKEN=
+VITE_DRIVE_IMAGES_FOLDER_ID=
+VITE_DRIVE_VIDEOS_FOLDER_ID=
+```
